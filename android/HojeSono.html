@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="app.css?v=202611152153">
 <link rel="stylesheet" href="site.css?v=202611152153">
+<link rel="stylesheet" href="humor-ajuda.css?v=202612261600">
 </head>
 <body>
 <template id="tpl">
@@ -16,14 +17,23 @@
 <div class="body" style="gap: 14px; padding-top: 4px">
 <div class="wkstrip" role="group" aria-label="Últimos 7 dias"><a class="d reg" href="Corrigir.html" aria-label="segunda 12/10, registrado"><span>Seg</span><b>12</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="terça 13/10, registrado"><span>Ter</span><b>13</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="quarta 14/10, registrado"><span>Qua</span><b>14</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="quinta 15/10, registrado"><span>Qui</span><b>15</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="sexta 16/10, registrado"><span>Sex</span><b>16</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="sábado 17/10, registrado"><span>Sáb</span><b>17</b><i></i></a><span class="d hoje" aria-current="date" aria-label="hoje, domingo 18/10"><span>Dom</span><b>18</b><i></i></span></div>
 <sc-if value="{{prog}}" hint-placeholder-val="{{true}}"><div class="stack" role="group" aria-label="Passos do registro" style="gap: 2px"><div class="row" style="gap: 8px; min-height: 44px"><sc-if value="{{podeVoltar}}" hint-placeholder-val="{{false}}"><button class="help" onClick="{{prev}}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 2px; padding: 0 6px 0 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Passo anterior</button></sc-if><span class="small" style="margin-left: auto; font-size: 12.5px; font-weight: 700; color: #55626F; white-space: nowrap">{{stn}} de 5</span><button class="help" onClick="{{toggleHelp}}" aria-expanded="{{helpStr}}" style="min-height: 44px; margin-left: 6px">Dicas</button></div><div class="prog" aria-hidden="true"><i class="{{p0}}"></i><i class="{{p1}}"></i><i class="{{p2}}"></i><i class="{{p3}}"></i><i class="{{p4}}"></i></div></div></sc-if>
-<sc-if value="{{help}}" hint-placeholder-val="{{false}}"><div class="card soft small stack" style="gap: 6px"><span><b>Que dia é “hoje”.</b> O dia vai das 4h às 3h59. Registrou de madrugada, antes de dormir? Vale para o dia que está terminando.</span><span><b>Sono.</b> Vale o chute. Toque na hora em que apagou a luz e na hora em que levantou: o app faz a conta. Não lembra? Marque “Não lembro”.</span><span><b>Humor.</b> Pense na maior parte do dia. “Normal para mim” é como você costuma ser quando está bem.</span><span><b>Remédio.</b> É o remédio de hoje: a dose da manhã conta para hoje, como a da noite. A dose da noite ainda vem? Responda pelo que já tomou e, se esquecer depois, corrija amanhã. “Como combinado” é o que você tem hoje com o profissional: dose mudada por ele e tomada é como combinado. Faltou algum, mudou a dose por conta própria ou atrasou muito? “Diferente do combinado”.</span><span><b>Nota.</b> Fatos, não rótulos: o que aconteceu, quanto durou, o que veio antes.</span></div></sc-if>
+<sc-if value="{{help}}" hint-placeholder-val="{{false}}"><div class="card soft small stack" style="gap: 6px"><span><b>Que dia é “hoje”.</b> O dia vai das 4h às 3h59. Registrou de madrugada, antes de dormir? Vale para o dia que está terminando.</span><span><b>Sono.</b> É a noite que terminou neste dia: a da véspera para o dia. Vale o chute. Toque na hora em que apagou a luz e na hora em que levantou: o app faz a conta. Não lembra? Marque “Não lembro”.</span><span><b>Humor.</b> É o dia registrado: pense na maior parte dele. “Normal para mim” é como você costuma ser quando está bem. Não sabe dizer? Toque em “Responda 4 perguntas”: são perguntas rápidas sobre energia, pensamentos, ânimo e vontade, comparando com o seu normal. O app sugere, você decide. Se preferir, dá para marcar palavras de uma lista.</span><span><b>Remédio.</b> Vale a última dose de cada horário que o médico receitou, até agora. Toma de manhã? É a de hoje. Toma à noite? Se a hora de hoje já passou, é a de hoje; se ainda não chegou, é a de ontem à noite. “Como combinado” é o que você tem hoje com o profissional: dose mudada por ele e tomada é como combinado. Faltou algum, mudou a dose por conta própria ou atrasou muito? “Diferente do combinado”.</span><span><b>Nota.</b> Fatos, não rótulos: o que aconteceu, quanto durou, o que veio antes.</span></div></sc-if>
 
 <sc-if value="{{s0}}" hint-placeholder-val="{{true}}"><h2 class="q">Como você <span class="lt">esteve hoje?</span></h2>
-<p class="small muted" style="margin: 0"></p>
+<sc-if value="{{mhEscolher}}"><p class="small muted" style="margin: 0"></p></sc-if>
+<sc-if value="{{mhDescrever}}"><p class="small muted" style="margin: 0">{{mhApoioDesc}}</p></sc-if>
+<div class="seg two mh-modo" role="group" aria-label="Como responder"><sc-for list="{{mhModos}}" as="x"><button class="{{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}">{{x.label}}</button></sc-for></div>
+<sc-if value="{{mhEscolher}}"><sc-if value="{{mhCaso}}"><div class="mh-note small">{{mhCasoTxt}}</div></sc-if>
+<sc-if value="{{mhUsado}}"><span class="small mh-used">Sugestão pelas palavras que você marcou. Toque em outra opção para trocar.</span></sc-if>
 <div class="moods"><sc-for list="{{humor}}" as="m" hint-placeholder-count="5"><button class="mood {{m.cls}} {{m.color}}" onClick="{{m.pick}}" aria-pressed="{{m.on}}"><span class="face {{m.color}}" aria-hidden="true"></span><span>{{m.label}}</span><span class="r"></span></button></sc-for></div></sc-if>
+<sc-if value="{{mhDescrever}}"><label class="mh-busca"><input id="mh-busca" class="field" type="search" placeholder="Buscar palavra (ex.: cansaço)" aria-label="Buscar palavra" value="{{mhBusca}}" autocomplete="off"></label>
+<div class="hsc mh-cats" role="group" aria-label="Categorias"><sc-for list="{{mhCats}}" as="x"><button class="chip {{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}" aria-label="{{x.aria}}">{{x.label}}</button></sc-for></div>
+<div class="mh-words"><sc-if value="{{mhSemRes}}"><p class="small muted" style="margin: 0">Nenhuma palavra com “{{mhBusca}}”. Tente outra ou escolha uma categoria.</p></sc-if>
+<sc-for list="{{mhGrupos}}" as="g"><sc-if value="{{mhGrupoNome}}"><span class="gnome">{{g.nome}}</span></sc-if><div class="chips" role="group" aria-label="{{g.nome}}"><sc-for list="{{g.words}}" as="w"><button class="chip {{w.cls}}" onClick="{{w.pick}}" aria-pressed="{{w.on}}">{{w.label}}</button></sc-for></div></sc-for><sc-if value="{{mhMarcadas}}"><div class="mh-marc"><span class="small mh-used">{{mhMarcadasTxt}}</span><button class="help" onClick="{{mhLimpar}}">Desmarcar todas</button></div></sc-if></div></sc-if>
+</sc-if>
 
 <sc-if value="{{s1}}" hint-placeholder-val="{{false}}"><h2 class="q">Como foi <span class="lt">o sono?</span></h2>
-<p class="small muted" style="margin: 0">A noite passada. Vale o chute.</p>
+<p class="small muted" style="margin: 0">A noite de sábado para domingo (17 para 18/10). Vale o chute.</p>
 <div class="card stack" style="gap: 10px">
 <button class="btn sec" onClick="{{igual}}" style="min-height: 44px">Igual à última noite: 1h → 6h</button>
 <b class="small">Apagou a luz</b>
@@ -35,8 +45,8 @@
 <div class="chips"><sc-for list="{{sono}}" as="x" hint-placeholder-count="6"><button class="chip {{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}">{{x.label}}</button></sc-for></div>
 </div></sc-if>
 
-<sc-if value="{{s2}}" hint-placeholder-val="{{false}}"><h2 class="q">E o remédio <span class="lt">de hoje?</span></h2>
-<p class="small muted" style="margin: 0">Desde que acordou, até agora. O combinado é o que você tem hoje com o profissional.</p>
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}"><h2 class="q">E o <span class="lt">remédio?</span></h2>
+<p class="small muted" style="margin: 0">A última dose de cada horário receitado, até agora. Toma à noite e ainda não chegou a hora? Vale a de ontem.</p>
 <div class="card stack" style="gap: 8px">
 <sc-for list="{{remedio}}" as="m" hint-placeholder-count="4"><button class="opt {{m.cls}}" onClick="{{m.pick}}" aria-pressed="{{m.on}}"><span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 0">{{m.label}}<sc-if value="{{m.hasSub}}" hint-placeholder-val="{{false}}"><span class="small muted" style="font-weight: 500">{{m.sub}}</span></sc-if></span><span class="r"></span></button></sc-for>
 </div></sc-if>
@@ -61,6 +71,9 @@
 <p class="legal">Diário pessoal: não faz diagnóstico, não indica tratamento e não substitui avaliação profissional. Em sofrimento intenso, <a href="tel:188">188</a> (CVV). Emergência, <a href="tel:192">192</a>.</p>
 </div>
 <div class="foot" style="padding-bottom: 12px; gap: 4px">
+<sc-if value="{{mhTemNivel}}"><div class="mh-bar" aria-live="polite"><span class="face {{mhNivelCor}}" aria-hidden="true"></span><span class="mh-bt"><span class="small muted">{{mhLead}}</span><b>{{mhNivelNome}}</b></span><button class="btn mh-usar" onClick="{{mhUsar}}" aria-label="{{mhUsarAria}}">Usar</button></div></sc-if>
+<sc-if value="{{mhSemNivel}}"><div class="mh-bar" aria-live="polite"><span class="mh-bt"><b>{{mhSemTit}}</b><span class="small muted">Não dá para sugerir. Escolha você nas 5 opções.</span></span><button class="btn mh-usar" onClick="{{mhIrEscolher}}">Escolher</button></div></sc-if>
+
 <sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span class="err" style="text-align: center">Escolha pelo menos uma opção. Dia difícil? Só o humor já vale.</span></sc-if>
 <div class="row" style="gap: 8px"><sc-if value="{{meio}}" hint-placeholder-val="{{true}}"><button class="btn" onClick="{{next}}">{{nextLabel}}</button></sc-if>
 <sc-if value="{{fimOk}}" hint-placeholder-val="{{false}}"><a class="btn" href="Salvo.html">Salvar o dia</a></sc-if>
@@ -72,10 +85,12 @@
 </template>
 <div id="root"></div>
 <script src="icones.js?v=202611152153"></script>
+<script>var MH_CTX = {"dia": "de hoje", "data": "dom 18/10"};</script>
+<script src="humor-ajuda.js?v=202612261600"></script>
 <script src="runtime.js?v=202611152153"></script>
 <script>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { st: 1, dei: '1h', lev: '6h', sono: '5 h ou menos', humor: 'Acelerado ou fora do controle', rem: null, m: [], e: false, hp: false }; }
+  constructor(props) { super(props); this.state = { st: 1, dei: '1h', lev: '6h', sono: '5 h ou menos', humor: 'Acelerado ou fora do controle', rem: null, m: [], e: false, hp: false }; Object.assign(this.state, window.MH_INIT || {}); window.__mhComp = this; }
   renderVals() {
     const s = this.state;
     const set = (o) => this.setState(Object.assign({ e: false }, o));
@@ -90,7 +105,7 @@ class Component extends DCLogic {
     const horas = (key, list) => list.map((l) => { const on = s[key] === l; return { label: l, cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => pickHora(key, l) }; });
     const sono = FAIXAS.map((l) => { const on = s.sono === l; return { label: l, cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => set({ sono: on ? null : l, dei: null, lev: null }) }; });
     const H = [["Acelerado ou fora do controle", "e1"], ["Animado", "e3"], ["Normal para mim", "e4"], ["Pra baixo", "e5"], ["Muito para baixo, tudo custa", "e7"]];
-    const humor = H.map((h) => { const on = s.humor === h[0]; return { label: h[0], color: h[1], cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => set({ humor: on ? null : h[0] }) }; });
+    const humor = H.map((h) => { const on = s.humor === h[0]; return { label: h[0], color: h[1], cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => set({ humor: on ? null : h[0], mhUsado: null, mhCaso: null }) }; });
     const R = ["Tomei como combinado", "Tomei diferente do combinado", "Não tomei nenhum", "Não uso remédio"];
     const SUB = { "Tomei diferente do combinado": "faltou algum, outra dose ou outro horário" };
     const remedio = R.map((l) => { const on = s.rem === l; return { label: l, sub: SUB[l] || '', hasSub: !!SUB[l], cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => set({ rem: on ? null : l }) }; });
@@ -103,7 +118,8 @@ class Component extends DCLogic {
     const NOMES = ["Humor", "Sono", "Remédio", "Se aconteceu", "Nota"];
     const rev = [[NOMES[0], s.humor, 0], [NOMES[1], s.sono ? (tem ? s.dei + ' às ' + s.lev + ' · ' : '') + s.sono : null, 1], [NOMES[2], s.rem, 2],
       [NOMES[3], s.m.length ? s.m.map((i) => M[i]).join(', ') : null, 3], [NOMES[4], s.nt || null, 4]].map((r) => ({ k: r[0], v: r[1] || 'Sem resposta', go: go(r[2]) }));
-    return {
+    const mhv = window.MH.vals(this, MH_CTX), mhBarra = st === 0 && (mhv.mhTemNivel || mhv.mhSemNivel);
+    return Object.assign(mhv, {
       s0: st === 0, s1: st === 1, s2: st === 2, s3: st === 3, s4: st === 4, s5: st === 5, prog: st < 5, stn: Math.min(st + 1, 5),
       p0: st >= 0 ? 'on' : '', p1: st >= 1 ? 'on' : '', p2: st >= 2 ? 'on' : '', p3: st >= 3 ? 'on' : '', p4: st >= 4 ? 'on' : '',
       podeVoltar: st > 0 && st < 5, prev: go(st - 1), meio: st < 4, next: go(st + 1), nextLabel: 'Continuar: ' + NOMES[Math.min(st + 1, 4)].toLowerCase(),
@@ -114,7 +130,7 @@ class Component extends DCLogic {
       igual: () => set({ dei: '1h', lev: '6h', sono: '5 h ou menos' }),
       humor, remedio, marcas, pen: s.m.includes(7),
       ok, no: !ok, err: s.e && !ok, warn: () => this.setState({ e: true })
-    };
+    }, mhBarra ? { meio: false, fimOk: false, fimNo: false, salvarJa: false, err: false } : {});
   }
 }
 </script>

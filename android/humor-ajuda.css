@@ -1,0 +1,29 @@
+/* Ajuda do humor (RN-15a, 26/12): "Escolher" ou "Descrever com palavras" dentro do passo do humor. */
+.seg.two.mh-modo{margin-top:2px}
+.mh-used{color:#2D7775;font-weight:700}
+.mh-note{background:#FFFFFF;border-radius:20px;padding:12px 14px;box-shadow:0 1px 2px rgba(32,42,53,.05),0 6px 20px rgba(32,42,53,.06)}
+.body .mh-busca input.field{width:100%;min-height:48px;font-family:'Figtree',sans-serif;font-size:15px;background:#FFFFFF;border:1px solid #DCE4E7;border-radius:999px;padding:0 18px 0 44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2355626F' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center}
+.body .mh-busca input.field:focus{outline:3px solid #2D7775;outline-offset:2px}
+.mh-cats{margin:0 -20px;padding:0 20px 2px}
+.mh-cats .chip{min-width:0;padding:0 14px}
+.mh-cats .chip.on{background:#202A35;border-color:#202A35;color:#FFFFFF}
+.mh-words{display:flex;flex-direction:column;gap:12px}
+.mh-words .gnome{font-size:13px;font-weight:700;color:#55626F;margin-bottom:-4px}
+.mh-sug{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:22px;background:#FFFFFF;box-shadow:0 1px 2px rgba(32,42,53,.05),0 6px 20px rgba(32,42,53,.06)}
+.mh-sug .l1{display:flex;align-items:center;gap:8px}
+.mh-sug .l1 .small{flex:1}
+.mh-sug .mood{min-height:56px;box-shadow:none;cursor:default;padding:6px 14px 6px 6px}
+.mh-sug .mood .face{width:44px;height:44px}
+.mh-sug .mood.e1,.mh-sug .mood.e3{background:#EEEAF8}
+.mh-sug .mood.e4{background:#EAF0F2}
+.mh-sug .mood.e5,.mh-sug .mood.e7{background:#E3ECF7}
+.mh-limpar{min-height:44px}
+.btn[disabled]{background:#DCE4E7;color:#55626F !important;box-shadow:none;cursor:default}
+.mh-bar{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 10px 10px 12px;border-radius:26px;background:#FFFFFF;box-shadow:0 1px 2px rgba(32,42,53,.05),0 6px 20px rgba(32,42,53,.08)}
+.mh-bar .face{width:44px;height:44px}
+.mh-bar .mh-bt{flex:1;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.mh-bar .mh-bt b{font-size:16px}
+.mh-bar .btn.mh-usar{width:auto;padding:0 22px;min-height:52px;flex:none}
+.mh-marc{display:flex;align-items:center;justify-content:space-between;padding-top:2px}
+.mh-busca,.mh-cats,.mh-words,.mh-marc,.mh-note,.mh-modo,.mh-used{flex:none}
