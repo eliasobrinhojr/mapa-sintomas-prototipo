@@ -21,8 +21,9 @@
 <span class="small"><b>Hoje:</b> {{hoje}}</span>
 <span class="small"><b>{{quando}}:</b> renova sozinho, até você cancelar.</span>
 <span class="small">Cancelar é na loja do celular, e Conta › Meu plano abre a página certa. O plano vale até o fim do período pago.</span></div>
+<sc-if value="{{upsell}}" hint-placeholder-val="{{false}}"><a class="card row" href="Assinar.html?plano=max" style="gap: 12px; border: 1.5px solid #C9E1DD"><span style="flex: 1" class="stack"><b>Por R$ 2,50 a mais por mês, o Pro Max</b><span class="small muted">Também a consulta preparada, até 3 pessoas próximas e a evolução dos meses.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93A0AB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></sc-if>
 <div style="flex: 1"></div>
-<a class="btn" href="PlanoAtivo.html">{{cta}}</a>
+<a class="btn" href="PlanoAtivo.html{{q}}">{{cta}}</a>
 <span class="small muted" style="text-align: center">A cobrança é feita pela loja do seu celular. Cancelar não apaga os seus registros.</span>
 <span class="small" style="text-align: center"><span class="ul">Restaurar compra</span> · <span class="ul">Termos</span> · <span class="ul">Privacidade</span></span>
 </div>
@@ -33,13 +34,15 @@
 <script src="runtime.js?v=202611152153"></script>
 <script>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { p: 'a' }; }
+  constructor(props) { super(props); this.state = { p: 'a', max: /plano=max/.test(location.search) }; }
   renderVals() {
-    const s = this.state, a = s.p === 'a';
-    const ops = [['a', 'Anual · R$ 99,90 por ano', 'Sai a R$ 8,33 por mês'], ['m', 'Mensal · R$ 14,90 por mês', 'Renova todo mês']].map((x) => ({ t: x[1], s: x[2], cls: s.p === x[0] ? 'on' : '', on: s.p === x[0] ? 'true' : 'false', pick: () => this.setState({ p: x[0] }) }));
-    return { ops: ops, nome: 'Pro', sub: 'A consulta preparada: resumo desde a última consulta, gráfico, data com lembrete, anotações e até 3 pessoas próximas.',
-      hoje: 'a loja cobra ' + (a ? 'R$ 99,90' : 'R$ 14,90') + ' e o Pro começa na hora.', quando: a ? 'Todo ano, em 26/12' : 'Todo mês, no dia 26',
-      cta: 'Assinar por ' + (a ? 'R$ 99,90 por ano' : 'R$ 14,90 por mês') };
+    const s = this.state, a = s.p === 'a', mx = s.max;
+    const pa = mx ? 'R$ 119,90' : 'R$ 89,90', pm = mx ? 'R$ 19,90' : 'R$ 14,90', pmes = mx ? 'R$ 9,99' : 'R$ 7,49', nome = mx ? 'Pro Max' : 'Pro';
+    const ops = [['a', 'Anual · ' + pa + ' por ano', 'Sai a ' + pmes + ' por mês'], ['m', 'Mensal · ' + pm + ' por mês', 'Renova todo mês']].map((x) => ({ t: x[1], s: x[2], cls: s.p === x[0] ? 'on' : '', on: s.p === x[0] ? 'true' : 'false', pick: () => this.setState({ p: x[0] }) }));
+    return { ops: ops, nome: nome, upsell: !mx, q: mx ? '?plano=max' : '',
+      sub: mx ? 'Tudo do Pro, a consulta preparada, até 3 pessoas próximas, a evolução dos meses e o lembrete só se você ainda não registrou.' : 'Resumo de 4 semanas, gráfico e a página com gráficos para o médico.',
+      hoje: 'a loja cobra ' + (a ? pa : pm) + ' e o ' + nome + ' começa na hora.', quando: a ? 'Todo ano, em 26/12' : 'Todo mês, no dia 26',
+      cta: 'Assinar por ' + (a ? pa + ' por ano' : pm + ' por mês') };
   }
 }
 </script>
