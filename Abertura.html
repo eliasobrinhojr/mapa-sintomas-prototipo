@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Abertura animada · Mapa dos Sintomas (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="app.css?v=202611152153">
+<link rel="stylesheet" href="site.css?v=202611152153">
+<link rel="stylesheet" href="dicas.css?v=202612261700">
+<link rel="stylesheet" href="humor-ajuda.css?v=202612261700">
+</head>
+<body>
+<div class="scr" style="background: #294F46"><iframe class="abertura-fundo" src="Hoje.html" title="Primeira tela" tabindex="-1"></iframe>
+<div class="abertura" role="img" aria-label="Abrindo o Mapa dos Sintomas"><svg class="logo" viewBox="0 0 120 120" width="192" height="192" aria-hidden="true">
+<!-- Símbolo oficial de 14/11 (mapa-dos-sintomas-simbolo-fundo-verde.svg), com classes para a animação -->
+<polygon points="14,30 46,20 46,96 14,106" fill="#3A6458"></polygon><polygon points="46,20 78,30 78,106 46,96" fill="#335B50"></polygon><polygon points="78,30 110,20 110,96 78,106" fill="#3A6458"></polygon>
+<path d="M14,30 46,20 78,30 110,20 110,96 78,106 46,96 14,106Z M46,20V96 M78,30V106" fill="none" stroke="#FAF7F0" stroke-width="4" stroke-linejoin="round"></path>
+<polyline class="rota" points="23,76 35,62 47,72 59,54 71,68 84,50 97,60" fill="none" stroke="#E9B872" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<g fill="#E9B872"><circle class="pt" cx="23" cy="76" r="4"></circle><circle class="pt" cx="35" cy="62" r="4"></circle><circle class="pt" cx="47" cy="72" r="4"></circle><circle class="pt" cx="59" cy="54" r="4"></circle><circle class="pt" cx="71" cy="68" r="4"></circle><circle class="pt" cx="84" cy="50" r="4"></circle></g>
+<g class="pino"><circle cx="97" cy="60" r="7.5" fill="#D6835E"></circle><circle cx="97" cy="60" r="3" fill="#294F46"></circle></g>
+</svg>
+</div></div>
+<script>
+/* Abertura (RN-104, 26/12): a nativa mostra o mapa sem a rota; o app desenha a rota da semana enquanto se prepara
+   (450 ms), e o símbolo sai dando lugar à primeira tela (250 ms). Com "reduzir movimento", nada se move: a troca é direta.
+   ?t=<ms> congela a animação naquele ponto (para as fotos). Toque na tela para ver de novo. */
+(function () {
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches, t = /[?&]t=(\d+)/.exec(location.search);
+  var rota = document.querySelector('.rota'), L = rota.getTotalLength(), anims = [];
+  var ease = 'cubic-bezier(.33,1,.68,1)', DES = 450, ESP = 120, SAI = 250, INI = 150;
+  rota.style.strokeDasharray = L;
+  function roda() {
+    anims.forEach(function (a) { a.cancel(); }); anims = [];
+    var ab = document.querySelector('.abertura'), logo = document.querySelector('.abertura .logo');
+    if (reduz) { ab.style.opacity = 0; return; }
+    anims.push(rota.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: DES, delay: INI, easing: ease, fill: 'both' }));
+    document.querySelectorAll('.pt').forEach(function (p, k, all) {
+      anims.push(p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: INI + DES * (k / (all.length)), fill: 'both' })); });
+    anims.push(document.querySelector('.pino').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, delay: INI + DES - 40, fill: 'both' }));
+    anims.push(logo.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.92)', opacity: 0 }], { duration: SAI, delay: INI + DES + ESP, easing: 'cubic-bezier(.32,0,.67,0)', fill: 'both' }));
+    anims.push(ab.animate([{ opacity: 1 }, { opacity: 0 }], { duration: SAI, delay: INI + DES + ESP + 60, easing: ease, fill: 'both' }));
+    if (t) anims.forEach(function (a) { a.pause(); a.currentTime = +t[1]; });
+  }
+  document.addEventListener('click', roda);
+  roda();
+})();
+</script>
+</body>
+</html>
