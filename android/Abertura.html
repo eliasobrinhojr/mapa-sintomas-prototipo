@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Abertura animada · Mapa dos Sintomas (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="app.css?v=202611152153">
+<link rel="stylesheet" href="site.css?v=202611152153">
+<link rel="stylesheet" href="dicas.css?v=202612261700">
+<link rel="stylesheet" href="humor-ajuda.css?v=202612261700">
+</head>
+<body>
+<div class="scr android" style="background: #294F46"><iframe class="abertura-fundo" src="Hoje.html" title="Primeira tela" tabindex="-1"></iframe>
+<div class="abertura" role="img" aria-label="Abrindo o Mapa dos Sintomas"><svg class="logo" viewBox="0 0 768 768" width="192" height="192" aria-hidden="true">
+<g stroke="#FAF7F0" stroke-width="46" stroke-linejoin="round" paint-order="stroke">
+<polygon points="117,199 278,124 278,593 117,616" fill="#3A6458"></polygon>
+<polygon points="303,150 465,199 465,642 303,567" fill="#335B50"></polygon>
+<polygon points="490,199 652,150 652,567 490,616" fill="#3A6458"></polygon>
+</g>
+<polyline class="rota" points="157,459 227,378 297,435 367,331 437,412 513,308 588,365" fill="none" stroke="#E9B872" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<g fill="#E9B872"><circle class="pt" cx="157" cy="459" r="23"></circle><circle class="pt" cx="227" cy="378" r="23"></circle><circle class="pt" cx="297" cy="435" r="23"></circle><circle class="pt" cx="367" cy="331" r="23"></circle><circle class="pt" cx="437" cy="412" r="23"></circle><circle class="pt" cx="513" cy="308" r="23"></circle></g>
+<g class="pino"><circle cx="588" cy="365" r="43" fill="#D6835E"></circle><circle cx="588" cy="365" r="19" fill="#294F46"></circle></g>
+</svg>
+</div></div>
+<script>
+/* Abertura (RN-104, 26/12): a nativa mostra o mapa sem a rota; o app desenha a rota da semana enquanto se prepara
+   (450 ms), e o símbolo sai dando lugar à primeira tela (250 ms). Com "reduzir movimento", nada se move: a troca é direta.
+   ?t=<ms> congela a animação naquele ponto (para as fotos). Toque na tela para ver de novo. */
+(function () {
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches, t = /[?&]t=(\d+)/.exec(location.search);
+  var rota = document.querySelector('.rota'), L = rota.getTotalLength(), anims = [];
+  var ease = 'cubic-bezier(.33,1,.68,1)', DES = 450, ESP = 120, SAI = 250, INI = 150;
+  rota.style.strokeDasharray = L;
+  function roda() {
+    anims.forEach(function (a) { a.cancel(); }); anims = [];
+    var ab = document.querySelector('.abertura'), logo = document.querySelector('.abertura .logo');
+    if (reduz) { ab.style.opacity = 0; return; }
+    anims.push(rota.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: DES, delay: INI, easing: ease, fill: 'both' }));
+    document.querySelectorAll('.pt').forEach(function (p, k, all) {
+      anims.push(p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: INI + DES * (k / (all.length)), fill: 'both' })); });
+    anims.push(document.querySelector('.pino').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, delay: INI + DES - 40, fill: 'both' }));
+    anims.push(logo.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.92)', opacity: 0 }], { duration: SAI, delay: INI + DES + ESP, easing: 'cubic-bezier(.32,0,.67,0)', fill: 'both' }));
+    anims.push(ab.animate([{ opacity: 1 }, { opacity: 0 }], { duration: SAI, delay: INI + DES + ESP + 60, easing: ease, fill: 'both' }));
+    if (t) anims.forEach(function (a) { a.pause(); a.currentTime = +t[1]; });
+  }
+  document.addEventListener('click', roda);
+  roda();
+})();
+</script>
+</body>
+</html>

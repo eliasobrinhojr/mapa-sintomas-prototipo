@@ -1,0 +1,41 @@
+/* Primeira vez e movimento (26/12): dicas no lugar, "Como funciona", abertura animada e a referência de movimento. */
+.dica{display:flex;flex-direction:column;gap:6px;padding:14px 16px 6px;flex:none}
+.dica .dica-l1{display:flex;gap:12px;align-items:flex-start}
+.dica .dica-ico{width:36px;height:36px;border-radius:50%;background:#E4F1EF;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.dica .dica-tx{display:flex;flex-direction:column;gap:2px}
+.dica .dica-tx b{font-size:16px}
+.dica .dica-bts{display:flex;gap:18px;justify-content:flex-end}
+.dica .dica-bts a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14.5px;color:#1F5C5B}
+/* Como funciona */
+.cf-top{display:flex;align-items:center;gap:8px;min-height:52px;padding:54px 12px 0 16px;flex:none}
+.android .cf-top{padding-top:46px}
+.cf-top .cf-n{margin:0 auto;font-size:12.5px;font-weight:700;color:#55626F}
+.cf-x{width:46px;height:46px;border-radius:50%;border:0;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(32,42,53,.05),0 6px 20px rgba(32,42,53,.06)}
+.cf-body{flex:1;display:flex;flex-direction:column;gap:16px;padding:8px 24px 16px;overflow-y:auto}
+.cf-ilustra{background:#FFFFFF;border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(32,42,53,.05),0 6px 20px rgba(32,42,53,.06);min-height:250px;justify-content:center}
+.cf-pontos{display:flex;gap:8px;justify-content:center;padding:4px 0}
+.cf-pontos i{width:8px;height:8px;border-radius:4px;background:#DCE4E7;transition:width .25s cubic-bezier(.33,1,.68,1)}
+.cf-pontos i.on{width:24px;background:#2D7775}
+.cf-pagina{display:flex;flex-direction:column;gap:16px}
+.cf-pagina[hidden]{display:none}
+.mini-mood{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px 6px 6px;border-radius:22px;background:#EEEAF8;font-weight:600}
+.mini-mood .face{width:44px;height:44px}
+.mini-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px;font-weight:700;color:#55626F}
+.mini-semana i{display:block;width:18px;height:18px;border-radius:50%;margin:6px auto 0;background:#2D7775}
+.mini-semana i.v{background:transparent;box-shadow:inset 0 0 0 2px #B9C5CB}
+/* Abertura */
+.abertura{position:absolute;inset:0;background:#294F46;display:flex;align-items:center;justify-content:center;z-index:5}
+.abertura-fundo{position:absolute;inset:0;border:0;width:100%;height:100%}
+.abertura .logo{width:192px;height:192px}
+/* Movimento */
+.mv{display:flex;flex-direction:column;gap:10px}
+.mv .mv-l1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mv .mv-l1 b{font-size:16px}
+.mv .mv-palco{background:#F4F7F8;border-radius:20px;padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.mv .rep{min-height:44px}
+.mv-pilula{display:flex;align-items:center;gap:10px;background:#202A35;color:#FFFFFF;border-radius:999px;padding:10px 12px 10px 18px;font-weight:600;font-size:14.5px}
+.mv-pilula .tb{margin-left:auto;border:1.5px solid #FFFFFF;border-radius:999px;padding:6px 14px;font-weight:700}
+.mv-barra{position:absolute;left:18px;right:18px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.mv-barra i{display:block;height:100%;background:#FFFFFF;transform-origin:left}
+.mv-esq{height:14px;border-radius:7px;background:#E6EDEF}
+@media (prefers-reduced-motion: reduce){.cf-pontos i{transition:none}}
