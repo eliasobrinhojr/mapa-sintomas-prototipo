@@ -33,16 +33,13 @@
 <script src="runtime.js?v=202611152153"></script>
 <script>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { p: 'a', max: /plano=max/.test(location.search) }; }
+  constructor(props) { super(props); this.state = { p: 'a' }; }
   renderVals() {
-    const s = this.state, a = s.p === 'a', mx = s.max;
-    const pa = mx ? 'R$ 169,90' : 'R$ 99,90', pm = mx ? 'R$ 24,90' : 'R$ 14,90', pmes = mx ? 'R$ 14,16' : 'R$ 8,33', nome = mx ? 'Pro Max' : 'Pro';
-    const ops = [['a', 'Anual · ' + pa + ' por ano', 'Sai a ' + pmes + ' por mês'], ['m', 'Mensal · ' + pm + ' por mês', 'Renova todo mês']].map((x) => ({ t: x[1], s: x[2], cls: s.p === x[0] ? 'on' : '', on: s.p === x[0] ? 'true' : 'false', pick: () => this.setState({ p: x[0] }) }));
-    return { ops: ops, nome: nome,
-      sub: mx ? 'Tudo do Pro e até 3 pessoas próximas, cada uma com as escolhas que você fizer.' : 'Resumo de 4 semanas, gráfico e a página com gráficos para o médico.',
-      hoje: 'a loja cobra ' + (a ? pa : pm) + ' e o ' + nome + ' começa na hora.',
-      quando: a ? 'Todo ano, em 26/12' : 'Todo mês, no dia 26',
-      cta: 'Assinar por ' + (a ? pa + ' por ano' : pm + ' por mês') };
+    const s = this.state, a = s.p === 'a';
+    const ops = [['a', 'Anual · R$ 99,90 por ano', 'Sai a R$ 8,33 por mês'], ['m', 'Mensal · R$ 14,90 por mês', 'Renova todo mês']].map((x) => ({ t: x[1], s: x[2], cls: s.p === x[0] ? 'on' : '', on: s.p === x[0] ? 'true' : 'false', pick: () => this.setState({ p: x[0] }) }));
+    return { ops: ops, nome: 'Pro', sub: 'A consulta preparada: resumo desde a última consulta, gráfico, data com lembrete, anotações e até 3 pessoas próximas.',
+      hoje: 'a loja cobra ' + (a ? 'R$ 99,90' : 'R$ 14,90') + ' e o Pro começa na hora.', quando: a ? 'Todo ano, em 26/12' : 'Todo mês, no dia 26',
+      cta: 'Assinar por ' + (a ? 'R$ 99,90 por ano' : 'R$ 14,90 por mês') };
   }
 }
 </script>
