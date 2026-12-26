@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ajuda do humor · sem sugestão · Mapa dos Sintomas (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="app.css?v=202611152153">
+<link rel="stylesheet" href="site.css?v=202611152153">
+<link rel="stylesheet" href="humor-ajuda.css?v=202612261500">
+</head>
+<body>
+<template id="tpl">
+<div class="scr tall {{mhScr}}"><div class="sb" aria-hidden="true"><span>9:41</span><span class="isl"></span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"></path><path d="M4 7a5.8 5.8 0 0 1 8 0"></path><circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none"></circle></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="currentColor"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"></rect><rect x="2" y="2" width="19" height="8" rx="2"></rect><rect x="24" y="4" width="2" height="4" rx="1" opacity=".5"></rect></svg></span></div>
+<div class="top"><div class="stack" style="gap: 0"><span class="small muted" style="font-weight: 600">Domingo, 18 de outubro</span><span class="h1" style="font-size: 29px">Hoje</span></div><a class="crise" href="Ajuda.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9243F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"></path></svg>Ajuda</a></div>
+<div class="body" style="gap: 14px; padding-top: 4px">
+<div class="wkstrip" role="group" aria-label="Últimos 7 dias"><a class="d reg" href="Corrigir.html" aria-label="segunda 12/10, registrado"><span>Seg</span><b>12</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="terça 13/10, registrado"><span>Ter</span><b>13</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="quarta 14/10, registrado"><span>Qua</span><b>14</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="quinta 15/10, registrado"><span>Qui</span><b>15</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="sexta 16/10, registrado"><span>Sex</span><b>16</b><i></i></a><a class="d reg" href="Corrigir.html" aria-label="sábado 17/10, registrado"><span>Sáb</span><b>17</b><i></i></a><span class="d hoje" aria-current="date" aria-label="hoje, domingo 18/10"><span>Dom</span><b>18</b><i></i></span></div>
+<sc-if value="{{prog}}" hint-placeholder-val="{{true}}"><div class="stack" role="group" aria-label="Passos do registro" style="gap: 2px"><div class="row" style="gap: 8px; min-height: 44px"><sc-if value="{{podeVoltar}}" hint-placeholder-val="{{false}}"><button class="help" onClick="{{prev}}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 2px; padding: 0 6px 0 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Passo anterior</button></sc-if><span class="small" style="margin-left: auto; font-size: 12.5px; font-weight: 700; color: #55626F; white-space: nowrap">{{stn}} de 5</span><button class="help" onClick="{{toggleHelp}}" aria-expanded="{{helpStr}}" style="min-height: 44px; margin-left: 6px">Dicas</button></div><div class="prog" aria-hidden="true"><i class="{{p0}}"></i><i class="{{p1}}"></i><i class="{{p2}}"></i><i class="{{p3}}"></i><i class="{{p4}}"></i></div></div></sc-if>
+<sc-if value="{{help}}" hint-placeholder-val="{{false}}"><div class="card soft small stack" style="gap: 6px"><span><b>Que dia é “hoje”.</b> O dia vai das 4h às 3h59. Registrou de madrugada, antes de dormir? Vale para o dia que está terminando.</span><span><b>Sono.</b> É a noite que terminou neste dia: a da véspera para o dia. Vale o chute. Toque na hora em que apagou a luz e na hora em que levantou: o app faz a conta. Não lembra? Marque “Não lembro”.</span><span><b>Humor.</b> É o dia registrado: pense na maior parte dele. “Normal para mim” é como você costuma ser quando está bem. Não sabe dizer? Toque em “Responda 4 perguntas”: são perguntas rápidas sobre energia, pensamentos, ânimo e vontade, comparando com o seu normal. O app sugere, você decide. Se preferir, dá para marcar palavras de uma lista.</span><span><b>Remédio.</b> Vale a última dose de cada horário que o médico receitou, até agora. Toma de manhã? É a de hoje. Toma à noite? Se a hora de hoje já passou, é a de hoje; se ainda não chegou, é a de ontem à noite. “Como combinado” é o que você tem hoje com o profissional: dose mudada por ele e tomada é como combinado. Faltou algum, mudou a dose por conta própria ou atrasou muito? “Diferente do combinado”.</span><span><b>Nota.</b> Fatos, não rótulos: o que aconteceu, quanto durou, o que veio antes.</span></div></sc-if>
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{true}}"><h2 class="q">Como você <span class="lt">esteve hoje?</span></h2>
+<p class="small muted" style="margin: 0">A maior parte do dia de hoje. <b>Dia difícil? Só isto já vale.</b></p>
+<button class="help mh-entry" onClick="{{mhAbrir}}" aria-label="Não sabe dizer o humor? Responda 4 perguntas e veja uma sugestão"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.3"></path><circle cx="12" cy="16.9" r=".7" fill="currentColor"></circle></svg>Não sabe dizer? Responda 4 perguntas</button>
+<sc-if value="{{mhCaso}}"><div class="mh-note small">{{mhCasoTxt}}</div></sc-if>
+<sc-if value="{{mhUsado}}"><span class="small mh-used">{{mhUsadoTxt}}</span></sc-if>
+<div class="moods"><sc-for list="{{humor}}" as="m" hint-placeholder-count="5"><button class="mood {{m.cls}} {{m.color}}" onClick="{{m.pick}}" aria-pressed="{{m.on}}"><span class="face {{m.color}}" aria-hidden="true"></span><span>{{m.label}}</span><span class="r"></span></button></sc-for></div></sc-if>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{false}}"><h2 class="q">Como foi <span class="lt">o sono?</span></h2>
+<p class="small muted" style="margin: 0">A noite de sábado para domingo (17 para 18/10). Vale o chute.</p>
+<div class="card stack" style="gap: 10px">
+<button class="btn sec" onClick="{{igual}}" style="min-height: 44px">Igual à última noite: 1h → 6h</button>
+<b class="small">Apagou a luz</b>
+<div class="hsc"><sc-for list="{{dei}}" as="x" hint-placeholder-count="6"><button class="chip {{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}">{{x.label}}</button></sc-for></div>
+<b class="small">Levantou</b>
+<div class="hsc"><sc-for list="{{lev}}" as="x" hint-placeholder-count="6"><button class="chip {{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}">{{x.label}}</button></sc-for></div>
+<sc-if value="{{temconta}}" hint-placeholder-val="{{false}}"><span class="small" style="color: #2D7775; font-weight: 700">{{conta}} · marcado: {{faixa}}</span></sc-if>
+<b class="small" style="margin-top: 2px">Ou escolha direto</b>
+<div class="chips"><sc-for list="{{sono}}" as="x" hint-placeholder-count="6"><button class="chip {{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}">{{x.label}}</button></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}"><h2 class="q">E o <span class="lt">remédio?</span></h2>
+<p class="small muted" style="margin: 0">A última dose de cada horário receitado, até agora. Toma à noite e ainda não chegou a hora? Vale a de ontem.</p>
+<div class="card stack" style="gap: 8px">
+<sc-for list="{{remedio}}" as="m" hint-placeholder-count="4"><button class="opt {{m.cls}}" onClick="{{m.pick}}" aria-pressed="{{m.on}}"><span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 0">{{m.label}}<sc-if value="{{m.hasSub}}" hint-placeholder-val="{{false}}"><span class="small muted" style="font-weight: 500">{{m.sub}}</span></sc-if></span><span class="r"></span></button></sc-for>
+</div></sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}"><h2 class="q">Aconteceu <span class="lt">algo hoje?</span></h2>
+<p class="small muted" style="margin: 0">Opcional. Marque quantos quiser, ou “Nada disso”.</p>
+<div class="card stack" style="gap: 10px">
+<div class="facts"><sc-for list="{{marcas}}" as="x" hint-placeholder-count="8"><button class="fact {{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}"><span class="bx"></span>{{x.label}}</button></sc-for></div>
+<sc-if value="{{pen}}" hint-placeholder-val="{{false}}"><div class="card alert stack" style="gap: 8px; padding: 12px 14px"><span class="small"><b style="font-size: 15px; color: #A9243F">Obrigado por registrar.</b> Se esses pensamentos estão fortes agora, você não precisa passar por isso sozinho: ligue <a href="tel:188" class="ul">188</a> (CVV, gratuito, 24 horas) ou, em emergência, <a href="tel:192" class="ul">192</a>. Conte também a quem acompanha você. O app não avisa ninguém.</span><a class="btn sec" href="Ajuda.html" style="min-height: 46px; border-color: #A9243F; color: #A9243F !important">Ver ajuda agora</a></div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}"><h2 class="q">Quer <span class="lt">anotar algo?</span></h2>
+<p class="small muted" style="margin: 0">Opcional, até 140 letras.</p>
+<div class="card stack" style="gap: 8px">
+<textarea class="area" maxlength="140" rows="4" aria-label="Nota do dia" placeholder="Ex.: dormi 4 h e acordei cheia de planos"></textarea>
+</div></sc-if>
+
+<sc-if value="{{s5}}" hint-placeholder-val="{{false}}"><h2 class="q">O seu <span class="lt">dia</span></h2>
+<p class="small muted" style="margin: 0">A maior parte do dia de hoje. <b>Dia difícil? Só isto já vale.</b></p>
+<div class="card" style="padding: 4px 16px"><sc-for list="{{rev}}" as="r" hint-placeholder-count="5"><button class="rev" onClick="{{r.go}}"><span class="tx"><span class="small muted">{{r.k}}</span><b>{{r.v}}</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93A0AB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></sc-for></div>
+</sc-if>
+<p class="legal">Diário pessoal: não faz diagnóstico, não indica tratamento e não substitui avaliação profissional. Em sofrimento intenso, <a href="tel:188">188</a> (CVV). Emergência, <a href="tel:192">192</a>.</p>
+</div>
+<div class="foot" style="padding-bottom: 12px; gap: 4px">
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span class="err" style="text-align: center">Escolha pelo menos uma opção. Dia difícil? Só o humor já vale.</span></sc-if>
+<div class="row" style="gap: 8px"><sc-if value="{{meio}}" hint-placeholder-val="{{true}}"><button class="btn" onClick="{{next}}">{{nextLabel}}</button></sc-if>
+<sc-if value="{{fimOk}}" hint-placeholder-val="{{false}}"><a class="btn" href="Salvo.html">Salvar o dia</a></sc-if>
+<sc-if value="{{fimNo}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{warn}}">Salvar o dia</button></sc-if></div>
+<sc-if value="{{salvarJa}}" hint-placeholder-val="{{false}}"><a class="btn ghost" href="Salvo.html">Salvar agora e terminar</a></sc-if>
+</div>
+<nav class="tabbar" aria-label="Navegação principal" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><a class="tab on" href="Hoje.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55626F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Hoje</a><a class="tab" href="Semana.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55626F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Semana</a><a class="tab" href="Resumo.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55626F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM9 12h6M9 16h4"></path></svg>Resumo</a><a class="tab" href="Conta.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55626F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Conta</a></nav>
+<sc-if value="{{mhAberta}}"><div class="mh-dim" onClick="{{mhFechar}}"></div>
+<div class="mh-sheet" role="dialog" aria-modal="true" aria-label="Perguntas do humor"><div class="mh-grab" aria-hidden="true"></div>
+<div class="mh-top"><sc-if value="{{mhBack}}"><button class="help mh-back" onClick="{{mhVoltar}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>{{mhBackLbl}}</button></sc-if><span class="mh-n">{{mhTitulo}}</span><button class="mh-x" onClick="{{mhFechar}}" aria-label="Fechar as perguntas do humor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#202A35" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<sc-if value="{{mhQ}}"><div class="prog mh-prog" aria-hidden="true"><i class="{{qp.0}}"></i><i class="{{qp.1}}"></i><i class="{{qp.2}}"></i><i class="{{qp.3}}"></i></div>
+<div class="mh-body"><p class="small muted" style="margin: 0">{{mhCtx}}</p><span class="small mh-eixo">{{qTit}}</span><h2 class="q mh-q">{{qTxt}}</h2>
+<div class="mh-opts" role="group" aria-label="{{qTit}}"><sc-for list="{{qResp}}" as="r"><button class="opt {{r.cls}}" onClick="{{r.pick}}" aria-pressed="{{r.on}}" aria-label="{{r.aria}}">{{r.label}}<span class="r"></span></button></sc-for></div>
+<button class="btn ghost mh-ns {{nsCls}}" onClick="{{qNs}}" aria-pressed="{{nsOn}}">Não sei</button></div></sc-if>
+<sc-if value="{{mhRes}}"><div class="mh-body">
+<sc-if value="{{resNivel}}"><p class="small muted" style="margin: 0">{{resLead}}</p><div class="mood mh-res {{resCor}}" role="img" aria-label="{{resNome}}"><span class="face {{resCor}}" aria-hidden="true"></span><span>{{resNome}}</span></div><p class="small muted" style="margin: 0">O app sugere, você decide.</p></sc-if>
+<sc-if value="{{resDois}}"><h2 class="q mh-q">Seu dia teve <span class="lt">os dois lados</span></h2><p class="small" style="margin: 0">Teve resposta pra cima e pra baixo. Escolha nas 5 opções o que pesou mais na maior parte do dia.</p><p class="small muted" style="margin: 0">Se o humor mudou muito no dia, dá para marcar isso no passo “Aconteceu algo hoje?”.</p></sc-if>
+<sc-if value="{{resSem}}"><h2 class="q mh-q">Não deu <span class="lt">para sugerir</span></h2><p class="small" style="margin: 0">{{semTxt}}</p></sc-if>
+</div><div class="mh-foot">
+<sc-if value="{{resNivel}}"><button class="btn" onClick="{{usar}}">Usar este humor</button><button class="btn sec" onClick="{{outro}}">Escolher outro</button></sc-if>
+<sc-if value="{{resDois}}"><button class="btn" onClick="{{escolher5}}">Escolher nas 5 opções</button></sc-if>
+<sc-if value="{{resSem}}"><button class="btn" onClick="{{escolher5}}">Escolher nas 5 opções</button></sc-if>
+<div class="mh-links"><button class="help" onClick="{{irPal}}">Marcar palavras</button><button class="help" onClick="{{deNovo}}">Responder de novo</button></div></div></sc-if>
+<sc-if value="{{mhPal}}"><div class="mh-busca"><input id="mh-busca" class="field" type="search" placeholder="Buscar palavra" aria-label="Buscar palavra" value="{{busca}}" autocomplete="off"></div>
+<div class="mh-body" style="gap: 0; padding-top: 0"><sc-if value="{{semRes}}"><p class="small muted">Nenhuma palavra com “{{busca}}”.</p></sc-if>
+<sc-for list="{{grupos}}" as="g"><div class="mh-grp"><button class="mh-gh" onClick="{{g.toggle}}" aria-expanded="{{g.exp}}"><span>{{g.nome}}</span><span class="small mh-cnt">{{g.cnt}}</span><svg class="{{g.chev}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55626F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{g.aberto}}"><div class="chips mh-chips"><sc-for list="{{g.words}}" as="w"><button class="chip {{w.cls}}" onClick="{{w.pick}}" aria-pressed="{{w.on}}">{{w.label}}</button></sc-for></div></sc-if></div></sc-for></div>
+<div class="mh-foot"><sc-if value="{{temPal}}"><button class="btn" onClick="{{verSug}}">Ver a sugestão · {{nPal}}</button></sc-if><sc-if value="{{semPal}}"><button class="btn" disabled>Ver a sugestão</button><span class="small muted" style="text-align: center">Marque pelo menos uma palavra.</span></sc-if></div></sc-if>
+</div></sc-if>
+<div class="hi" aria-hidden="true"></div></div>
+</template>
+<div id="root"></div>
+<script src="icones.js?v=202611152153"></script>
+<script>var MH_INIT = {"mh": {"aberta": true, "tela": "r", "i": 0, "resp": {"energia": "ns", "pensamentos": "ns", "animo": "ns", "vontade": "ns"}, "via": "q", "pal": [], "busca": "", "abertos": {}, "de": "r"}};</script>
+<script>var MH_CTX = {"dia": "de hoje", "data": "dom 18/10"};</script>
+<script src="humor-ajuda.js?v=202612261500"></script>
+<script src="runtime.js?v=202611152153"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { dei: null, lev: null, sono: null, humor: null, rem: null, m: [], e: false, hp: false }; Object.assign(this.state, window.MH_INIT || {}); window.__mhComp = this; }
+  renderVals() {
+    const s = this.state;
+    const set = (o) => this.setState(Object.assign({ e: false }, o));
+    const DEI = ['21h', '21h30', '22h', '22h30', '23h', '23h30', '0h', '0h30', '1h', '1h30', '2h'];
+    const LEV = ['5h', '5h30', '6h', '6h30', '7h', '7h30', '8h', '8h30', '9h', '10h'];
+    const num = (t) => { const p = t.split('h'); return parseInt(p[0], 10) + (p[1] === '30' ? 0.5 : 0); };
+    const FAIXAS = ["9 h ou mais", "8 h", "7 h", "6 h", "5 h ou menos", "Não lembro"];
+    const calc = (d, l) => { let a = num(d); if (a < 12) a += 24; return Math.floor(num(l) + 24 - a); };
+    const faixaDe = (h) => h >= 9 ? '9 h ou mais' : (h <= 5 ? '5 h ou menos' : h + ' h');
+    const pickHora = (key, v) => { const n = Object.assign({}, s, { [key]: s[key] === v ? null : v });
+      const o = { [key]: n[key] }; if (n.dei && n.lev) o.sono = faixaDe(calc(n.dei, n.lev)); set(o); };
+    const horas = (key, list) => list.map((l) => { const on = s[key] === l; return { label: l, cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => pickHora(key, l) }; });
+    const sono = FAIXAS.map((l) => { const on = s.sono === l; return { label: l, cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => set({ sono: on ? null : l, dei: null, lev: null }) }; });
+    const H = [["Acelerado ou fora do controle", "e1"], ["Animado", "e3"], ["Normal para mim", "e4"], ["Pra baixo", "e5"], ["Muito para baixo, tudo custa", "e7"]];
+    const humor = H.map((h) => { const on = s.humor === h[0]; return { label: h[0], color: h[1], cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => set({ humor: on ? null : h[0], mhUsado: null, mhCaso: null }) }; });
+    const R = ["Tomei como combinado", "Tomei diferente do combinado", "Não tomei nenhum", "Não uso remédio"];
+    const SUB = { "Tomei diferente do combinado": "faltou algum, outra dose ou outro horário" };
+    const remedio = R.map((l) => { const on = s.rem === l; return { label: l, sub: SUB[l] || '', hasSub: !!SUB[l], cls: on ? 'on' : '', on: on ? 'true' : 'false', pick: () => set({ rem: on ? null : l }) }; });
+    const M = ["Humor mudou muito no dia", "Irritação forte ou explosão", "Agi por impulso", "Perdi o foco ou esqueci algo", "Ansiedade ou pânico", "Evitei pessoas ou saídas", "Álcool ou substâncias além do normal", "Pensamentos de morte ou de me machucar", "Nada disso hoje"];
+    const marcas = M.map((l, i) => { const on = s.m.includes(i); return { label: l, cls: (on ? 'on ' : '') + (i > 5 ? 'w' : ''), on: on ? 'true' : 'false', pick: () => set({ m: on ? s.m.filter((x) => x !== i) : (i === 8 ? [8] : s.m.filter((x) => x !== 8).concat([i])) }) }; });
+    const ok = !!(s.sono || s.humor || s.rem || s.m.length);
+    const tem = !!(s.dei && s.lev);
+    const st = s.st || 0;
+    const go = (n) => () => this.setState({ st: n, e: false });
+    const NOMES = ["Humor", "Sono", "Remédio", "Se aconteceu", "Nota"];
+    const rev = [[NOMES[0], s.humor, 0], [NOMES[1], s.sono ? (tem ? s.dei + ' às ' + s.lev + ' · ' : '') + s.sono : null, 1], [NOMES[2], s.rem, 2],
+      [NOMES[3], s.m.length ? s.m.map((i) => M[i]).join(', ') : null, 3], [NOMES[4], s.nt || null, 4]].map((r) => ({ k: r[0], v: r[1] || 'Sem resposta', go: go(r[2]) }));
+    return Object.assign(window.MH.vals(this, MH_CTX), { mhScr: (this.state.mh && this.state.mh.aberta) ? 'mh-on' : '' }, {
+      s0: st === 0, s1: st === 1, s2: st === 2, s3: st === 3, s4: st === 4, s5: st === 5, prog: st < 5, stn: Math.min(st + 1, 5),
+      p0: st >= 0 ? 'on' : '', p1: st >= 1 ? 'on' : '', p2: st >= 2 ? 'on' : '', p3: st >= 3 ? 'on' : '', p4: st >= 4 ? 'on' : '',
+      podeVoltar: st > 0 && st < 5, prev: go(st - 1), meio: st < 4, next: go(st + 1), nextLabel: 'Continuar: ' + NOMES[Math.min(st + 1, 4)].toLowerCase(),
+      fimOk: st >= 4 && ok, fimNo: st >= 4 && !ok, salvarJa: st < 4 && ok, rev,
+      help: s.hp, helpStr: s.hp ? 'true' : 'false', toggleHelp: () => this.setState({ hp: !s.hp }),
+      dei: horas('dei', DEI), lev: horas('lev', LEV), sono,
+      temconta: tem, conta: tem ? 'Cerca de ' + calc(s.dei, s.lev) + ' h de sono' : '', faixa: s.sono || '',
+      igual: () => set({ dei: '1h', lev: '6h', sono: '5 h ou menos' }),
+      humor, remedio, marcas, pen: s.m.includes(7),
+      ok, no: !ok, err: s.e && !ok, warn: () => this.setState({ e: true })
+    });
+  }
+}
+</script>
+<script>__boot(Component);</script>
+</body>
+</html>

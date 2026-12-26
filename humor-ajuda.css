@@ -1,0 +1,41 @@
+/* Ajuda do humor (RN-15a, 26/12): botão de texto no passo do humor e folha de baixo, com as peças do design system. */
+.scr.mh-on{height:844px !important;min-height:844px !important}
+.help.mh-entry{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:48px;padding:0 4px 0 0;color:#1F5C5B;font-size:15px}
+.help.mh-entry svg{flex:none}
+.mh-used{color:#2D7775;font-weight:700}
+.mh-note{background:#FFFFFF;border-radius:20px;padding:12px 14px;box-shadow:0 1px 2px rgba(32,42,53,.05),0 6px 20px rgba(32,42,53,.06)}
+.mh-dim{position:absolute;inset:0;background:rgba(32,42,53,.42);z-index:20}
+.mh-sheet{position:absolute;left:0;right:0;bottom:0;top:58px;z-index:21;background:#FFFFFF;border-radius:28px 28px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(32,42,53,.18)}
+.mh-grab{width:36px;height:5px;border-radius:3px;background:#C9D2D7;margin:8px auto 2px;flex:none}
+.android .mh-grab{width:32px;height:4px;background:#79747E;opacity:.45;margin-top:14px}
+.mh-top{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px 0 16px;flex:none}
+.mh-top .mh-back{display:inline-flex;align-items:center;gap:2px;min-height:48px;padding:0 6px 0 0}
+.mh-top .mh-n{font-size:12.5px;font-weight:700;color:#55626F;white-space:nowrap;margin-left:auto}
+.mh-x{width:46px;height:46px;border-radius:50%;border:0;background:#F4F7F8;display:inline-flex;align-items:center;justify-content:center;margin-left:8px;cursor:pointer;flex:none}
+.mh-prog{padding:0 20px 4px;flex:none}
+.mh-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.mh-eixo{font-weight:700;color:#2D7775;margin-top:4px}
+.q.mh-q{font-size:25px;margin:0}
+.mh-opts{display:flex;flex-direction:column;gap:8px}
+.mh-opts .opt{min-height:56px}
+.btn.ghost.mh-ns{align-self:center;width:auto;padding:0 28px;margin-top:2px}
+.btn.ghost.mh-ns.on{background:#E4F1EF;box-shadow:inset 0 0 0 2px #2D7775}
+.mood.mh-res{cursor:default}
+.mood.mh-res.e1,.mood.mh-res.e3{background:#EEEAF8}
+.mood.mh-res.e4{background:#EAF0F2}
+.mood.mh-res.e5,.mood.mh-res.e7{background:#E3ECF7}
+.mh-foot{flex:none;padding:10px 20px 26px;display:flex;flex-direction:column;gap:8px;border-top:1px solid #EEF2F4;background:#FFFFFF}
+.mh-links{display:flex;justify-content:center;gap:18px}
+.mh-busca{flex:none;padding:4px 20px 8px}
+.mh-busca input.field{width:100%;min-height:48px;font-family:'Figtree',sans-serif;font-size:15px;background:#F4F7F8;border:1px solid transparent;border-radius:999px;padding:0 18px}
+.mh-busca input.field:focus{outline:3px solid #2D7775;outline-offset:2px}
+.mh-grp{border-bottom:1px solid #EEF2F4}
+.mh-gh{width:100%;min-height:60px;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:'Figtree',sans-serif;font-size:16px;font-weight:600;color:#202A35;cursor:pointer;text-align:left}
+.mh-gh .mh-cnt{margin-left:auto;color:#2D7775;font-weight:700}
+.mh-gh .mh-chev{margin-left:8px;flex:none;transition:transform .15s}
+.mh-gh .mh-cnt + .mh-chev{margin-left:8px}
+.mh-gh .mh-chev.up{transform:rotate(180deg)}
+.mh-gh span:first-child{flex:1}
+.mh-chips{padding:2px 0 14px}
+.btn[disabled]{background:#DCE4E7;color:#55626F !important;box-shadow:none;cursor:default}
+@media (prefers-reduced-motion: reduce){.mh-gh .mh-chev{transition:none}}
