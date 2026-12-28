@@ -18,9 +18,11 @@
 <div class="card row" style="padding: 14px 16px"><span style="flex: 1"><b style="display: block">Lembrar todo dia</b><span class="small muted">Notificação no celular</span></span><button class="sw {{swc}}" onClick="{{tsw}}" role="switch" aria-checked="{{swa}}" aria-label="Lembrar todo dia" style="border: 0; cursor: pointer"></button></div>
 <sc-if value="{{on}}" hint-placeholder-val="{{true}}"><div class="card stack" style="gap: 12px"><b>Horário</b>
 <div class="chips"><sc-for list="{{hrs}}" as="h" hint-placeholder-count="5"><button class="chip {{h.cls}}" onClick="{{h.pick}}" aria-pressed="{{h.on}}">{{h.label}}</button></sc-for></div>
+<div class="row" style="gap: 12px; border-top: 1px solid #E6EDEF; padding-top: 12px"><span style="flex: 1"><b style="display: block">Só se eu ainda não registrei</b><span class="small muted">Com o dia já registrado, o lembrete não aparece.</span></span><button class="sw {{s1c}}" onClick="{{t1}}" role="switch" aria-checked="{{s1a}}" aria-label="Só se eu ainda não registrei" style="border: 0; cursor: pointer"></button></div>
 <span class="small muted">A notificação diz só: “Seu registro de hoje.” O texto da notificação não fala de saúde.</span></div>
 <span class="row small" style="gap: 6px; color: #2D7775; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D7775" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Pronto: lembrete todo dia às {{h}}.</span></sc-if>
 <sc-if value="{{off}}" hint-placeholder-val="{{false}}"><span class="small" style="font-weight: 700">Lembrete desligado. Você pode ligar de novo quando quiser.</span></sc-if>
+<sc-if value="{{on}}" hint-placeholder-val="{{true}}"><div class="card stack" style="gap: 12px"><div class="between"><b>Mais um horário</b><span class="prem">PRO MAX</span></div><div class="row" style="gap: 12px"><span style="flex: 1"><b style="display: block">Segundo horário</b><span class="small muted">Para quem costuma esquecer. Também só se ainda não registrou.</span></span><button class="sw {{s2c}}" onClick="{{t2}}" role="switch" aria-checked="{{s2a}}" aria-label="Segundo horário" style="border: 0; cursor: pointer"></button></div><sc-if value="{{seg}}" hint-placeholder-val="{{true}}"><div class="chips"><sc-for list="{{hrs2}}" as="h" hint-placeholder-count="4"><button class="chip {{h.cls}}" onClick="{{h.pick}}" aria-pressed="{{h.on}}">{{h.label}}</button></sc-for></div></sc-if></div></sc-if>
 <span class="small muted">Na primeira vez, o celular pede permissão para enviar notificações.</span>
 </div>
 <div class="hi" aria-hidden="true"></div></div>
@@ -30,11 +32,14 @@
 <script src="runtime.js?v=202611152153"></script>
 <script>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { h: '21:00', on: true }; }
+  constructor(props) { super(props); this.state = { h: '21:00', on: true, so: true, s2: true, h2: '22:30' }; }
   renderVals() {
     const s = this.state;
-    return { hrs: ['20:00', '21:00', '22:00', '22:30', '23:00'].map((l) => ({ label: l, cls: l === s.h ? 'on' : '', on: l === s.h ? 'true' : 'false', pick: () => this.setState({ h: l }) })),
-      on: s.on, off: !s.on, h: s.h, swc: s.on ? '' : 'off', swa: s.on ? 'true' : 'false', tsw: () => this.setState({ on: !s.on }) };
+    const ch = (lst, key) => lst.map((l) => ({ label: l, cls: l === s[key] ? 'on' : '', on: l === s[key] ? 'true' : 'false', pick: () => this.setState({ [key]: l }) }));
+    return { hrs: ch(['20:00', '21:00', '22:00', '22:30', '23:00'], 'h'), hrs2: ch(['22:00', '22:30', '23:00', '23:30'], 'h2'),
+      on: s.on, off: !s.on, h: s.h, swc: s.on ? '' : 'off', swa: s.on ? 'true' : 'false', tsw: () => this.setState({ on: !s.on }),
+      s1c: s.so ? '' : 'off', s1a: s.so ? 'true' : 'false', t1: () => this.setState({ so: !s.so }),
+      s2c: s.s2 ? '' : 'off', s2a: s.s2 ? 'true' : 'false', t2: () => this.setState({ s2: !s.s2 }), seg: s.s2 };
   }
 }
 </script>
